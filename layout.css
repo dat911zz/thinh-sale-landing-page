@@ -172,9 +172,17 @@ nav.scrolled { background: var(--white); box-shadow: 0 2px 12px rgba(30,41,59,.0
   color: var(--navy); text-decoration: none;
   font-size: .85rem; font-weight: 500; padding: 6px 13px; border-radius: 8px; transition: all .2s;
 }
+.nav-links > li > a {
+  display: inline-flex; align-items: center; gap: 5px;
+  text-transform: uppercase; font-weight: 700; white-space: nowrap;
+}
+.nav-links > li > a.active { color: var(--mid); }
+.nav-chevron { flex-shrink: 0; transition: transform .2s; }
+.nav-dropdown:hover .nav-chevron { transform: rotate(180deg); }
 .nav-links a:hover { color: var(--gold); background: var(--off); }
 .nav-cta {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px; justify-self: end;
+  text-decoration: none; font-size: .85rem; white-space: nowrap; transition: transform .2s;
   background: var(--gold2) !important;
   color: var(--cta-ink) !important; font-weight: 700 !important;
   padding: 8px 18px !important; border-radius: 8px !important;
@@ -183,6 +191,8 @@ nav.scrolled { background: var(--white); box-shadow: 0 2px 12px rgba(30,41,59,.0
 
 /* Nav dropdown */
 .nav-dropdown { position: relative; }
+.nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 14px; } /* keeps hover while crossing the gap */
+.nav-dd-sub { margin-left: auto; padding-left: 16px; font-size: .8rem; color: var(--muted); }
 .nav-dropdown-menu {
   position: absolute; top: calc(100% + 12px); left: 50%;
   transform: translateX(-50%) translateY(-6px);
@@ -234,12 +244,23 @@ nav.scrolled { background: var(--white); box-shadow: 0 2px 12px rgba(30,41,59,.0
 }
 .nav-dd-logo-link:hover .nav-dd-name { color: var(--gold); }
 
+/* Logo left, menu in the exact middle, phone right */
+@media (min-width: 1101px) {
+  nav { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .nav-logo { justify-self: start; }
+}
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-cta { margin-left: auto; margin-right: 12px; }
+}
+
 /* Hamburger */
 .nav-hamburger {
   display: none; flex-direction: column; justify-content: center; gap: 5px;
   background: none; border: 1px solid var(--border);
   border-radius: 8px; padding: 9px 10px; cursor: pointer; width: 44px; height: 44px;
 }
+@media (max-width: 1100px) { .nav-hamburger { display: flex; } }
 .nav-hamburger span {
   display: block; width: 20px; height: 2px;
   background: var(--navy); border-radius: 2px;
@@ -1106,8 +1127,7 @@ footer { background: var(--navy); padding: 36px 24px; border-top: 1px solid rgba
 
 @media (max-width: 768px) {
   nav { padding: 0 16px; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
+  .nav-cta { display: none; }
 
   section { padding: 64px 16px; }
   .pricing-section-wrap { padding: 64px 16px; }
