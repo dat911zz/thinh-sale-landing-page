@@ -122,7 +122,8 @@
   "easyca": {
     "eyebrow": "EasyCA",
     "title": "Bảng giá Chữ ký số",
-    "desc": "Chữ ký số cá nhân & tổ chức – USB Token vật lý hoặc ký số từ xa qua điện toán đám mây.",
+    "desc": "USB Token cho tổ chức, doanh nghiệp – mua mới, gia hạn hoặc chuyển đổi từ nhà cung cấp khác.",
+    "hidePlans": true,
     "yearOptions": [1, 2, 3],
     "business": {
       "title": "Chữ ký số EasyCA cho doanh nghiệp",

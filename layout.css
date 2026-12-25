@@ -736,6 +736,7 @@ section { padding: 88px 24px; }
 .setup-fee-tag svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 .year-tabs { display: inline-flex; background: var(--border); border-radius: 10px; padding: 3px; margin-bottom: 32px; }
+.year-tabs[hidden] { display: none !important; }
 .year-tab { min-height: 44px; padding: 10px 22px; border: none; background: none; font-family: inherit; border-radius: 8px; cursor: pointer; font-size: .95rem; font-weight: 600; transition: all .2s; color: var(--muted); user-select: none; }
 .year-tab.active { background: var(--white); color: var(--navy); box-shadow: 0 2px 10px rgba(0,0,0,.14); }
 
@@ -814,7 +815,9 @@ section { padding: 88px 24px; }
 .tier-notes li { margin-bottom: 8px; line-height: 1.55; color: var(--text); }
 .tier-notes li::marker { color: var(--gold); }
 /* EasyCA business price lists, documents, process */
-.biz-title { margin-top: 56px; margin-bottom: 4px; font-size: 1.4rem; }
+.biz-title:first-child { margin-top: 0; }
+.plan-table + .biz-title { margin-top: 56px; }
+.tier-subtitle.biz-title { margin-bottom: 4px; font-size: 1.4rem; }
 .biz-desc { color: var(--muted); margin-bottom: 14px; }
 .biz-block { margin-top: 28px; }
 .biz-block h4 { font-size: 1.15rem; font-weight: 700; color: var(--mid); margin-bottom: 4px; }

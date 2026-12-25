@@ -23,7 +23,7 @@ fetch('pricing.json?v=' + ASSET_VERSION)
 
     /* Year tabs for EasyCA */
     var yearTabsEl = document.getElementById('pp-year-tabs');
-    if (isCA && yearTabsEl && pd.yearOptions) {
+    if (isCA && !pd.hidePlans && yearTabsEl && pd.yearOptions) {
       yearTabsEl.removeAttribute('hidden');
       yearTabsEl.innerHTML = pd.yearOptions.map(function(yr, i) {
         return '<button type="button" class="year-tab' + (i === 0 ? ' active' : '') +
@@ -33,7 +33,7 @@ fetch('pricing.json?v=' + ASSET_VERSION)
     }
 
     /* All plans side by side (planTableHTML lives in layout.js) */
-    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + planTableHTML(pd.plans, isCA) +
+    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + (pd.hidePlans ? '' : planTableHTML(pd.plans, isCA)) +
       (pd.business ? businessTablesHTML(pd.business, true) : '');
 
     /* Setup fee */

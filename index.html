@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="layout.css?v=2026122503" />
+  <link rel="stylesheet" href="layout.css?v=2026122504" />
 
   <!-- ── JSON-LD ────────────────────────────────────── -->
   <script type="application/ld+json">
@@ -150,7 +150,7 @@
         Đại lý ủy quyền chính thức · SDS Vietnam
       </div>
       <h1 id="hero-title">Hóa đơn điện&nbsp;tử EasyInvoice &amp; chữ&nbsp;ký&nbsp;số EasyCA <em>giá&nbsp;đại&nbsp;lý</em></h1>
-      <p class="hero-sub" id="hero-desc">Kích hoạt trong ngày. Chữ ký số EasyCA từ 486.000đ/năm, kế toán EasyBooks từ 1.000.000đ/năm. Gọi hoặc nhắn Zalo để nhận báo giá hóa đơn điện tử EasyInvoice theo đúng số lượng hóa đơn anh/chị dùng.</p>
+      <p class="hero-sub" id="hero-desc">Kích hoạt trong ngày. Chữ ký số EasyCA cho doanh nghiệp 1.400.000đ/năm, kế toán EasyBooks từ 1.000.000đ/năm. Gọi hoặc nhắn Zalo để nhận báo giá hóa đơn điện tử EasyInvoice theo đúng số lượng hóa đơn anh/chị dùng.</p>
       <div class="hero-btns">
         <a href="https://zalo.me/0986633426" target="_blank" rel="noopener" class="btn-zalo">Nhắn Zalo báo giá</a>
         <a href="tel:0986633426" class="btn-ghost">Gọi 0986 633 426</a>
@@ -203,7 +203,7 @@
     <div class="section-header">
       <div class="section-eyebrow" id="ca-eyebrow">EasyCA</div>
       <h2 class="section-title" id="ca-title">Bảng giá Chữ ký số</h2>
-      <p class="section-desc" id="ca-desc">Chữ ký số cá nhân &amp; tổ chức – USB Token vật lý hoặc ký số từ xa qua điện toán đám mây.</p>
+      <p class="section-desc" id="ca-desc">USB Token cho tổ chức, doanh nghiệp – mua mới, gia hạn hoặc chuyển đổi từ nhà cung cấp khác.</p>
     </div>
     <div class="year-tabs" id="ca-year-tabs" role="tablist" aria-label="Chọn kỳ hạn"></div>
     <div id="ca-grid"><!-- plan table --></div>
@@ -379,7 +379,7 @@
 <!-- ══ SCROLL TO TOP ══════════════════════════════ -->
 <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 
-<script src="layout.js?v=2026122503"></script>
+<script src="layout.js?v=2026122504"></script>
 <script>
 
 /* ── LOGO ERROR HANDLERS ──────────────────────── */
@@ -467,13 +467,15 @@ function render(data) {
   document.getElementById('ca-eyebrow').textContent = easyca.eyebrow;
   document.getElementById('ca-title').textContent   = easyca.title;
   document.getElementById('ca-desc').textContent    = easyca.desc;
+  /* pricing.json → easyca.hidePlans: true hides the personal plans and their year tabs */
+  document.getElementById('ca-year-tabs').hidden = !!easyca.hidePlans;
   document.getElementById('ca-year-tabs').innerHTML =
     easyca.yearOptions.map((yr, i) => `
       <button type="button" class="year-tab${i === 0 ? ' active' : ''}"
            role="tab" aria-selected="${i === 0}"
            onclick="setYear(${yr}, this)">${yr} năm</button>`).join('');
   document.getElementById('ca-grid').innerHTML =
-    planTableHTML(easyca.plans, true) + businessTablesHTML(easyca.business, false) +
+    (easyca.hidePlans ? '' : planTableHTML(easyca.plans, true)) + businessTablesHTML(easyca.business, false) +
     '<p class="tier-note"><a href="easyca.html#ho-so">Xem hồ sơ cần chuẩn bị và quy trình đăng ký →</a></p>';
 
   /* EasyBooks */
@@ -520,7 +522,7 @@ function render(data) {
   /* Service select */
   const allServices = [
     ...easyinvoice.plans.map(p => `EasyInvoice – ${p.label}`),
-    ...easyca.plans.map(p    => `EasyCA – ${p.label}`),
+    ...(easyca.hidePlans ? [] : easyca.plans).map(p    => `EasyCA – ${p.label}`),
     ...easyca.business.tables.map(t => `EasyCA doanh nghiệp – ${t.head}`),
     ...easybooks.plans.map(p => `EasyBooks – ${p.label}`),
     ...ecosystem.map(e       => e.name),
