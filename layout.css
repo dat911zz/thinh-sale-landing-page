@@ -785,6 +785,46 @@ section { padding: 88px 24px; }
 }
 
 /* ══════════════════════════════════════════
+   TIER TABLE (EasyInvoice price by quantity)
+══════════════════════════════════════════ */
+.tier-table {
+  width: 100%; border-collapse: collapse; background: var(--white);
+  border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+}
+.tier-table caption { text-align: left; font-size: .95rem; color: var(--muted); margin-bottom: 12px; }
+.tier-table th, .tier-table td {
+  border: 1px solid var(--border); padding: 13px 12px; text-align: center;
+  font-size: 1rem; color: var(--text); white-space: nowrap;
+}
+.tier-table thead th { background: var(--mid); border-color: var(--mid); color: var(--white); font-weight: 700; }
+.tier-table tbody th { font-weight: 600; }
+.tier-table tbody tr:nth-child(even) { background: var(--off); }
+.tier-table .tier-total { color: var(--mid); font-weight: 700; }
+.tier-table a { color: var(--mid); font-weight: 700; display: inline-block; padding: 4px 0; }
+.tier-notes { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 48px; margin: 28px 0 48px; }
+.tier-notes h3, .tier-subtitle, .tier-compare { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.tier-subtitle { margin-top: 40px; }
+.tier-table--items th:nth-child(2) { text-align: left; padding-left: 20px; }
+.tier-table--items tbody th { font-weight: 400; }
+.tier-table--items .tier-extra { width: 8%; }
+.tier-table--items th:last-child { width: 30%; }
+.tier-note { margin-top: 14px; color: var(--text); }
+.tier-note strong { color: var(--mid); }
+.tier-notes ul { padding-left: 20px; }
+.tier-notes li { margin-bottom: 8px; line-height: 1.55; color: var(--text); }
+.tier-notes li::marker { color: var(--gold); }
+@media (max-width: 760px) {
+  .tier-notes { grid-template-columns: 1fr; margin-bottom: 36px; }
+}
+@media (max-width: 600px) {
+  .tier-table .tier-extra { display: none; } /* the plan name already carries the quantity */
+  .tier-table th, .tier-table td { padding: 12px 3px; font-size: .82rem; }
+  .tier-table th { white-space: normal; line-height: 1.3; }
+  .tier-table--items th, .tier-table--items td { font-size: .92rem; }
+  .tier-table--items th:nth-child(2) { padding-left: 12px; }
+}
+
+/* ══════════════════════════════════════════
    ECOSYSTEM (index.html)
 ══════════════════════════════════════════ */
 .ecosystem-section { background: var(--white); }

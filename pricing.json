@@ -25,7 +25,7 @@
     { "icon": "🧾", "logo": "logos/wordmarks/easyinvoice.png", "name": "EasyInvoice", "desc": "Phần mềm hóa đơn điện tử đáp ứng NĐ 254/2026 và TT 91/2026, ký số HSM, lưu trữ 10 năm.",
       "image": "images/sds/easyinvoice-create.webp",
       "highlights": ["Lập và gửi hóa đơn lên cơ quan thuế ngay trên phần mềm", "Gói Diamond ký số HSM – không cần cắm USB Token", "Lưu trữ 10 năm, tra cứu lại bất cứ lúc nào"],
-      "priceNote": "Phí khởi tạo 500.000đ · giá gói theo số lượng hóa đơn" },
+      "priceNote": "Gói 100 hóa đơn 850.000đ, đã gồm phí khởi tạo" },
     { "icon": "🔏", "logo": "logos/wordmarks/easyca.png",      "name": "EasyCA",      "desc": "Chữ ký số cá nhân & doanh nghiệp – USB Token và ký số từ xa." },
     { "icon": "📊", "logo": "logos/wordmarks/easybooks.png",   "name": "EasyBooks",   "desc": "Phần mềm kế toán online theo TT99, TT133, TT152 – không giới hạn người dùng." },
     { "icon": "👥", "logo": "logos/wordmarks/easyhrm.png",     "name": "EasyHRM",     "desc": "Quản lý nhân sự, chấm công, tính lương tự động." },
@@ -39,16 +39,56 @@
     "desc": "Đáp ứng Nghị định 254/2026/NĐ-CP và Thông tư 91/2026/TT-BTC (hiệu lực từ 01/7/2026, theo công bố của SDS). Kết nối cơ quan thuế, ký số HSM.",
     "setupFee": "500.000đ",
     "setupFeeLabel": "Phí khởi tạo",
-    "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất",
-    "disclaimer": "* Giá hóa đơn theo gói phụ thuộc vào số lượng – liên hệ để nhận báo giá tốt nhất từ đại lý.",
+    "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất · miễn phí từ gói 5.000 hóa đơn",
+    "disclaimer": "* Gói trên 10.000 hóa đơn và gói Diamond: liên hệ để nhận báo giá tốt nhất từ đại lý.",
+    "tierTable": {
+      "caption": "Giá gói Gold theo số lượng hóa đơn (đơn vị: đồng)",
+      "namePrefix": "Gold",
+      "tiers": [
+        { "qty": 100, "invoiceFee": 350000, "setupFee": 500000 },
+        { "qty": 300, "invoiceFee": 460000, "setupFee": 500000 },
+        { "qty": 500, "invoiceFee": 650000, "setupFee": 500000 },
+        { "qty": 1000, "invoiceFee": 1100000, "setupFee": 500000 },
+        { "qty": 3000, "invoiceFee": 2300000, "setupFee": 500000 },
+        { "qty": 5000, "invoiceFee": 3200000, "setupFee": 0 },
+        { "qty": 10000, "invoiceFee": 5700000, "setupFee": 0 }
+      ],
+      "contactAbove": 10000,
+      "maintenance": {
+        "title": "Chi phí bảo trì, nâng cấp hằng năm",
+        "items": [
+          { "name": "Bảo trì, nâng cấp phần mềm 01 năm", "price": 500000 },
+          { "name": "Bảo trì, nâng cấp phần mềm 02 năm", "price": 950000 },
+          { "name": "Bảo trì, nâng cấp phần mềm 03 năm", "price": 1350000 }
+        ],
+        "note": "Miễn phí năm đầu tiên và áp dụng tính phí từ năm thứ hai trở đi"
+      },
+      "notesTitle": "Đã có trong mọi gói",
+      "notes": [
+        "Không giới hạn thời gian sử dụng số hóa đơn đã mua",
+        "Không giới hạn số máy và địa điểm truy cập",
+        "Khởi tạo và bàn giao tài khoản nhanh chóng",
+        "Miễn phí mẫu hóa đơn có sẵn trong kho mẫu của Softdreams",
+        "Tư vấn, hỗ trợ thủ tục đăng ký sử dụng hóa đơn điện tử",
+        "Miễn phí trang tra cứu hóa đơn cho doanh nghiệp",
+        "Miễn phí lưu trữ hóa đơn đã phát hành 10 năm trên đám mây",
+        "Bảo mật thông tin và dữ liệu khách hàng"
+      ],
+      "extrasTitle": "Yêu cầu riêng, báo giá theo thực tế",
+      "extras": [
+        "Thiết kế mẫu hóa đơn riêng: 500.000đ – 2.000.000đ / mẫu",
+        "Tích hợp, kết nối phần mềm kế toán, quản lý: khảo sát và báo giá trực tiếp"
+      ],
+      "compareTitle": "So sánh gói Gold và Diamond"
+    },
     "gridClass": "pricing-grid-2",
     "plans": [
       {
         "planName": "Gói Gold",
         "label": "Gold",
-        "price": "Liên hệ",
-        "unit": "",
-        "note": "Giá theo gói hóa đơn · Phù hợp hộ kinh doanh & DN nhỏ",
+        "price": "Từ 350.000đ",
+        "unit": "+ phí khởi tạo",
+        "note": "Giá theo bảng trên · Phù hợp hộ kinh doanh & DN nhỏ",
         "features": [
           "Tặng 100 hóa đơn đầu",
           "Ứng dụng di động phát hành hóa đơn",

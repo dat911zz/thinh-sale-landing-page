@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026100511';
+const ASSET_VERSION = '2026122501';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -83,6 +83,66 @@ function planTableHTML(plans, isCA) {
       </div>`;
   }).join('');
   return `<div class="plan-table plan-table--${plans.length}" role="list">${cols}</div>`;
+}
+
+/* EasyInvoice price list by invoice quantity (pricing.json → easyinvoice.tierTable).
+   Totals are computed here so they can never disagree with the two fees. */
+function tierTableHTML(t) {
+  const vnd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  const ask = `<a href="${ZALO_URL}" target="_blank" rel="noopener">Liên hệ</a>`;
+  const row = (i, name, qty, fee, setup, total) => `
+        <tr>
+          <td class="tier-extra">${i}</td>
+          <th scope="row">${name}</th>
+          <td class="tier-extra">${qty}</td>
+          <td>${fee}</td>
+          <td>${setup}</td>
+          <td class="tier-total">${total}</td>
+        </tr>`;
+  const rows = t.tiers.map((r, i) => row(i + 1, `${t.namePrefix} ${vnd(r.qty)}`, vnd(r.qty),
+    vnd(r.invoiceFee), r.setupFee ? vnd(r.setupFee) : 'Miễn phí', vnd(r.invoiceFee + r.setupFee)));
+  const above = '&gt;&nbsp;' + vnd(t.contactAbove);
+  rows.push(row(rows.length + 1, `${t.namePrefix} ${above}`, above, ask, ask, ask));
+  const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const m = t.maintenance;
+  const maintenance = !m ? '' : `
+    <h3 class="tier-subtitle" id="maintenance-title">${m.title}</h3>
+    <table class="tier-table tier-table--items" aria-labelledby="maintenance-title">
+      <thead>
+        <tr>
+          <th scope="col" class="tier-extra">STT</th>
+          <th scope="col">Hạng mục</th>
+          <th scope="col">Đơn giá (VNĐ)</th>
+        </tr>
+      </thead>
+      <tbody>${m.items.map((x, i) => `
+        <tr>
+          <td class="tier-extra">${i + 1}</td>
+          <th scope="row">${x.name}</th>
+          <td class="tier-total">${vnd(x.price)}</td>
+        </tr>`).join('')}</tbody>
+    </table>
+    <p class="tier-note"><strong>Ghi chú:</strong> ${m.note}</p>`;
+  return `
+    <table class="tier-table">
+      <caption>${t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="tier-extra">STT</th>
+          <th scope="col">Tên gói</th>
+          <th scope="col" class="tier-extra">Số lượng hóa đơn</th>
+          <th scope="col">Phí hóa đơn</th>
+          <th scope="col">Phí khởi tạo</th>
+          <th scope="col">Tổng cộng</th>
+        </tr>
+      </thead>
+      <tbody>${rows.join('')}</tbody>
+    </table>${maintenance}
+    <div class="tier-notes">
+      <div><h3>${t.notesTitle}</h3>${list(t.notes)}</div>
+      <div><h3>${t.extrasTitle}</h3>${list(t.extras)}</div>
+    </div>
+    <h3 class="tier-compare">${t.compareTitle}</h3>`;
 }
 
 /* EasyCA term switcher: swaps every [data-prices] value to the chosen year */
