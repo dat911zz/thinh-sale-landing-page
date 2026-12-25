@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="layout.css?v=2026122509" />
+  <link rel="stylesheet" href="layout.css?v=2026122510" />
 
   <!-- ── JSON-LD ────────────────────────────────────── -->
   <script type="application/ld+json">
@@ -232,7 +232,7 @@
     <div class="section-header">
       <div class="section-eyebrow" id="books-eyebrow">EasyBooks</div>
       <h2 class="section-title" id="books-title">Bảng giá Phần mềm Kế toán</h2>
-      <p class="section-desc" id="books-desc">Kế toán online không giới hạn người dùng. Đủ gói cho hộ kinh doanh (TT152), doanh nghiệp siêu nhỏ (TT58) và doanh nghiệp áp dụng TT99, TT133.</p>
+      <p class="section-desc" id="books-desc">Kế toán online cho hộ kinh doanh, doanh nghiệp, đơn vị kế toán dịch vụ và đơn vị hành chính sự nghiệp.</p>
     </div>
     <div class="setup-fee-tag" id="books-setup-fee">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -395,7 +395,7 @@
 <!-- ══ SCROLL TO TOP ══════════════════════════════ -->
 <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 
-<script src="layout.js?v=2026122509"></script>
+<script src="layout.js?v=2026122510"></script>
 <script>
 
 /* ── LOGO ERROR HANDLERS ──────────────────────── */
@@ -499,7 +499,7 @@ function render(data) {
   document.getElementById('books-title').textContent   = easybooks.title;
   document.getElementById('books-desc').textContent    = easybooks.desc;
   setupFeeHTML(document.getElementById('books-setup-fee'), easybooks);
-  document.getElementById('books-grid').innerHTML = planTableHTML(easybooks.plans, false);
+  document.getElementById('books-grid').innerHTML = tabbedPlansHTML(easybooks);
 
   /* Ecosystem */
   document.getElementById('ecosystem-grid').innerHTML =
@@ -541,6 +541,7 @@ function render(data) {
     ...(easyca.hidePlans ? [] : easyca.plans).map(p    => `EasyCA – ${p.label}`),
     ...easyca.business.tables.map(t => `EasyCA doanh nghiệp – ${t.head}`),
     ...easybooks.plans.map(p => `EasyBooks – ${p.label} (${p.planName})`),
+    ...easybooks.moreTabs.map(g => `EasyBooks – ${g.tab}`),
     ...ecosystem.map(e       => e.name),
     'Gói tổng hợp nhiều sản phẩm',
     'Tư vấn toàn bộ hệ sinh thái SDS',

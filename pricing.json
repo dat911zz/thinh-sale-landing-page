@@ -245,7 +245,7 @@
   "easybooks": {
     "eyebrow": "EasyBooks",
     "title": "Bảng giá Phần mềm Kế toán",
-    "desc": "Kế toán online không giới hạn người dùng. Đủ gói cho hộ kinh doanh (TT152), doanh nghiệp siêu nhỏ (TT58) và doanh nghiệp áp dụng TT99, TT133.",
+    "desc": "Kế toán online cho hộ kinh doanh, doanh nghiệp, đơn vị kế toán dịch vụ và đơn vị hành chính sự nghiệp.",
     "setupFee": "1.000.000đ",
     "setupFeeLabel": "Phí khởi tạo & bản quyền",
     "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất",
@@ -378,6 +378,196 @@
           "Hợp đồng",
           "Khế ước vay",
           "Ngân hàng điện tử"
+        ]
+      }
+    ],
+    "firstTab": {
+      "tab": "Doanh nghiệp, Hộ kinh doanh",
+      "title": "Bảng giá phần mềm kế toán Doanh nghiệp – Hộ kinh doanh"
+    },
+    "moreTabs": [
+      {
+        "tab": "Kế toán dịch vụ",
+        "title": "Bảng giá phần mềm kế toán dịch vụ",
+        "plans": [
+          {
+            "planName": "Kế toán dịch vụ",
+            "label": "Từ 5 – 10 công ty",
+            "price": "600.000đ",
+            "unit": "/ mã số thuế",
+            "note": "Đơn vị kế toán dịch vụ quản lý 5 – 10 công ty",
+            "tags": [
+              "Không giới hạn người dùng",
+              "Không giới hạn chứng từ"
+            ],
+            "modules": true,
+            "features": [
+              "Tiền mặt – ngân hàng",
+              "Mua hàng",
+              "Bán hàng",
+              "Kho",
+              "Giá thành",
+              "Tổng hợp",
+              "Quản lý hóa đơn",
+              "Hóa đơn điện tử",
+              "Đồng bộ hóa đơn từ thuế",
+              "Thuế",
+              "Công cụ dụng cụ",
+              "Tài sản cố định",
+              "Lương",
+              "Hợp đồng",
+              "Khế ước vay",
+              "Thuế điện tử",
+              "Ngân hàng điện tử"
+            ]
+          },
+          {
+            "planName": "Kế toán dịch vụ",
+            "label": "Từ 11 – 20 công ty",
+            "price": "500.000đ",
+            "unit": "/ mã số thuế",
+            "note": "Đơn vị kế toán dịch vụ quản lý 11 – 20 công ty",
+            "tags": [
+              "Không giới hạn người dùng",
+              "Không giới hạn chứng từ"
+            ],
+            "modules": true,
+            "features": [
+              "Tiền mặt – ngân hàng",
+              "Mua hàng",
+              "Bán hàng",
+              "Kho",
+              "Giá thành",
+              "Tổng hợp",
+              "Quản lý hóa đơn",
+              "Hóa đơn điện tử",
+              "Đồng bộ hóa đơn từ thuế",
+              "Thuế",
+              "Công cụ dụng cụ",
+              "Tài sản cố định",
+              "Lương",
+              "Hợp đồng",
+              "Khế ước vay",
+              "Thuế điện tử",
+              "Ngân hàng điện tử"
+            ]
+          },
+          {
+            "planName": "Kế toán dịch vụ",
+            "label": "Từ 21 – 50 công ty",
+            "price": "400.000đ",
+            "unit": "/ mã số thuế",
+            "note": "Đơn vị kế toán dịch vụ quản lý 21 – 50 công ty",
+            "tags": [
+              "Không giới hạn người dùng",
+              "Không giới hạn chứng từ"
+            ],
+            "modules": true,
+            "features": [
+              "Tiền mặt – ngân hàng",
+              "Mua hàng",
+              "Bán hàng",
+              "Kho",
+              "Giá thành",
+              "Tổng hợp",
+              "Quản lý hóa đơn",
+              "Hóa đơn điện tử",
+              "Đồng bộ hóa đơn từ thuế",
+              "Thuế",
+              "Công cụ dụng cụ",
+              "Tài sản cố định",
+              "Lương",
+              "Hợp đồng",
+              "Khế ước vay",
+              "Thuế điện tử",
+              "Ngân hàng điện tử"
+            ]
+          },
+          {
+            "planName": "Kế toán dịch vụ",
+            "label": "Trên 50 công ty",
+            "price": "300.000đ",
+            "unit": "/ mã số thuế",
+            "note": "Đơn vị kế toán dịch vụ quản lý trên 50 công ty",
+            "tags": [
+              "Không giới hạn người dùng",
+              "Không giới hạn chứng từ"
+            ],
+            "modules": true,
+            "features": [
+              "Tiền mặt – ngân hàng",
+              "Mua hàng",
+              "Bán hàng",
+              "Kho",
+              "Giá thành",
+              "Tổng hợp",
+              "Quản lý hóa đơn",
+              "Hóa đơn điện tử",
+              "Đồng bộ hóa đơn từ thuế",
+              "Thuế",
+              "Công cụ dụng cụ",
+              "Tài sản cố định",
+              "Lương",
+              "Hợp đồng",
+              "Khế ước vay",
+              "Thuế điện tử",
+              "Ngân hàng điện tử"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Hành chính sự nghiệp",
+        "title": "Bảng giá phần mềm kế toán hành chính sự nghiệp",
+        "plans": [
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Kế toán hạch toán",
+            "price": "5.500.000đ",
+            "unit": "/ năm",
+            "note": "TT24/2024/TT-BTC ngày 17/04/2024 của BTC hướng dẫn chế độ kế toán hành chính sự nghiệp."
+          },
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Kế toán Tài sản",
+            "price": "2.000.000đ",
+            "unit": "/ năm",
+            "note": "TT 23/2023/TT-BTC ngày 25/4/2023 hướng dẫn chế độ quản lý, tính hao mòn, khấu hao tài sản cố định tại cơ quan, tổ chức, đơn vị."
+          },
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Kế toán Lương",
+            "price": "3.000.000đ",
+            "unit": "/ năm",
+            "note": "NĐ 73/2024/NĐ-CP ngày 30/6/2024 quy định mức lương cơ sở. Hỗ trợ xây dựng bảng lương, tính thuế thu nhập cá nhân."
+          },
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Kế toán Tổng hợp quyết toán",
+            "price": "2.000.000đ",
+            "unit": "/ năm",
+            "note": "TT 137/2017/TT-BTC và TT 99/2018/TT-BTC. Đơn vị cấp trên tổng hợp báo cáo từ đơn vị cấp dưới, tích hợp chữ ký số."
+          },
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Kế toán Quản lý thu chi Đảng phí",
+            "price": "10.000.000đ",
+            "unit": "/ năm",
+            "note": "Đáp ứng Công văn 15741-CV/VPTW ngày 19/6/2025. Gồm cả module thu và chi đảng phí, tích hợp chữ ký số khi gửi báo cáo."
+          },
+          {
+            "planName": "Hành chính sự nghiệp",
+            "label": "Dịch vụ đào tạo chuyển giao",
+            "price": "4.320.000đ",
+            "unit": "/ năm",
+            "note": "Chưa bao gồm chi phí đi lại theo thực tế phát sinh (đơn vị chi trả)."
+          }
+        ],
+        "notes": [
+          "Khách hàng có thể mua 1 trong 5 phân hệ phần mềm EasyBooks",
+          "Tài khoản sử dụng chính được tối đa 3 người dùng",
+          "Không giới hạn số lượng chứng từ kế toán",
+          "Không giới hạn số lượng tài khoản dành cho Lãnh đạo dùng để ký số, xem báo cáo"
         ]
       }
     ]

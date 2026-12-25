@@ -33,7 +33,7 @@ fetch('pricing.json?v=' + ASSET_VERSION)
     }
 
     /* All plans side by side (planTableHTML lives in layout.js) */
-    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + (pd.hidePlans ? '' : planTableHTML(pd.plans, isCA)) +
+    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + (pd.hidePlans ? '' : pd.moreTabs ? tabbedPlansHTML(pd) : planTableHTML(pd.plans, isCA)) +
       (pd.business ? businessTablesHTML(pd.business, true) : '');
 
     /* Setup fee */

@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026122509';
+const ASSET_VERSION = '2026122510';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -84,17 +84,17 @@ function planTableHTML(plans, isCA) {
     return `
       <div class="plan-col" role="listitem">
         <div class="plan-col-name">${plan.label}</div>
-        ${plan.planName.includes(plan.label) ? '' : `<div class="plan-col-tier">${plan.planName}</div>`}
+        ${plan.planName.includes(plan.label) || !plan.features ? '' : `<div class="plan-col-tier">${plan.planName}</div>`}
         <div class="plan-col-price">
           <span class="pricing-price-amount"${priceAttr}>${price}</span>
           ${unit ? `<span class="pricing-price-unit${isCA ? ' ca-unit' : ''}">${unit}</span>` : ''}
         </div>
         <p class="plan-col-note">${plan.note}</p>
-        ${plan.modules ? moduleListHTML(plan) : `<ul class="plan-col-features">${plan.features.map(f => `<li>${f}</li>`).join('')}</ul>`}
+        ${plan.modules ? moduleListHTML(plan) : !plan.features ? '' : `<ul class="plan-col-features">${plan.features.map(f => `<li>${f}</li>`).join('')}</ul>`}
         <a href="${ZALO_URL}" target="_blank" rel="noopener" class="plan-col-cta">${cta}</a>
       </div>`;
   }).join('');
-  return `<div class="plan-table plan-table--${plans.length}" role="list">${cols}</div>`;
+  return `<div class="plan-table plan-table--${plans.length}${plans.length > 3 ? ' plan-table--many' : ''}" role="list">${cols}</div>`;
 }
 
 const vnd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -182,6 +182,24 @@ function tierTableHTML(t) {
       <div><h3>${t.extrasTitle}</h3>${list(t.extras)}</div>
     </div>
     <h3 class="tier-compare">${t.compareTitle}</h3>`;
+}
+
+/* EasyBooks: one price table per customer type, switched by tabs */
+function tabbedPlansHTML(pd) {
+  const groups = [{ ...pd.firstTab, plans: pd.plans }, ...pd.moreTabs];
+  return `<div class="seg-tabs" role="tablist" aria-label="Chọn đối tượng sử dụng">${groups.map((g, i) => `
+      <button type="button" class="seg-tab" role="tab" id="seg-tab-${i}" aria-controls="seg-panel-${i}"
+              aria-selected="${i === 0}" onclick="showPlanTab(${i})">${g.tab}</button>`).join('')}
+    </div>${groups.map((g, i) => `
+    <div role="tabpanel" id="seg-panel-${i}" aria-labelledby="seg-tab-${i}"${i ? ' hidden' : ''}>
+      <h3 class="tier-subtitle seg-title">${g.title}</h3>
+      ${planTableHTML(g.plans, false)}
+      ${g.notes ? `<ul class="biz-notes">${g.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
+    </div>`).join('')}`;
+}
+function showPlanTab(n) {
+  document.querySelectorAll('.seg-tab').forEach((t, i) => t.setAttribute('aria-selected', i === n));
+  document.querySelectorAll('[id^="seg-panel-"]').forEach((p, i) => { p.hidden = i !== n; });
 }
 
 /* EasyCA term switcher: swaps every [data-prices] value to the chosen year */
