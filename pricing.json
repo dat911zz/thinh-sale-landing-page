@@ -12,13 +12,13 @@
       { "num": "Trong ngày", "label": "Kích hoạt sau khi ký hợp đồng" }
     ],
     "contact": {
-      "hotline": { "display": "0986 633 426", "href": "tel:0986633426" },
+      "hotline": { "display": "0896 636 878", "href": "tel:0896636878" },
       "zalo":    { "display": "Nhắn Zalo ngay", "href": "https://zalo.me/0896636878" },
       "email":   { "display": "info@thinhvuongluat.vn", "href": "mailto:info@thinhvuongluat.vn" },
       "hours":   "T2 – T7: 8:00 – 17:30"
     },
     "footerYear": "2024",
-    "sdsHotline": { "display": "1900 33 69", "href": "tel:190033369" }
+    "sdsHotline": { "display": "0896 636 878", "href": "tel:0896636878" }
   },
 
   "products": [
@@ -145,7 +145,7 @@
           ],
           "notes": [
             "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
-            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0896 636 878 (T2 – T7, 8:00 – 17:30)"
           ]
         },
         {
@@ -166,7 +166,7 @@
           "notes": [
             "Gia hạn trực tiếp trên thiết bị token cũ",
             "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
-            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0896 636 878 (T2 – T7, 8:00 – 17:30)"
           ]
         },
         {
@@ -186,7 +186,7 @@
           ],
           "notes": [
             "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
-            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0896 636 878 (T2 – T7, 8:00 – 17:30)"
           ]
         }
       ]
