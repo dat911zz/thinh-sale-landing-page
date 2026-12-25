@@ -42,7 +42,7 @@
     "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất · miễn phí từ gói 5.000 hóa đơn",
     "disclaimer": "* Gói trên 10.000 hóa đơn và gói Diamond: liên hệ để nhận báo giá tốt nhất từ đại lý.",
     "tierTable": {
-      "caption": "Giá gói Gold theo số lượng hóa đơn (đơn vị: đồng)",
+      "caption": "Giá gói Gold theo số lượng hóa đơn (đơn vị: đồng, đã gồm VAT)",
       "namePrefix": "Gold",
       "tiers": [
         { "qty": 100, "invoiceFee": 350000, "setupFee": 500000 },
@@ -61,11 +61,11 @@
           { "name": "Bảo trì, nâng cấp phần mềm 02 năm", "price": 950000 },
           { "name": "Bảo trì, nâng cấp phần mềm 03 năm", "price": 1350000 }
         ],
-        "note": "Miễn phí năm đầu tiên và áp dụng tính phí từ năm thứ hai trở đi"
+        "note": "Miễn phí năm đầu tiên và áp dụng tính phí từ năm thứ hai trở đi. Giá đã gồm VAT."
       },
       "notesTitle": "Đã có trong mọi gói",
       "notes": [
-        "Không giới hạn thời gian sử dụng số hóa đơn đã mua",
+        "Hóa đơn đã mua không hết hạn, từ năm thứ hai chỉ đóng phí bảo trì",
         "Không giới hạn số máy và địa điểm truy cập",
         "Khởi tạo và bàn giao tài khoản nhanh chóng",
         "Miễn phí mẫu hóa đơn có sẵn trong kho mẫu của Softdreams",

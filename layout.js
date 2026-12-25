@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026122502';
+const ASSET_VERSION = '2026122503';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -110,7 +110,7 @@ function businessTablesHTML(b, withNotes) {
     </div>`;
   };
   return `<h3 class="tier-subtitle biz-title">${b.title}</h3>
-    <p class="biz-desc">Đơn vị: đồng</p>${b.tables.map(block).join('')}`;
+    <p class="biz-desc">Đơn vị: đồng, đã gồm VAT</p>${b.tables.map(block).join('')}`;
 }
 
 /* EasyInvoice price list by invoice quantity (pricing.json → easyinvoice.tierTable).
