@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026122501';
+const ASSET_VERSION = '2026122502';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -85,10 +85,37 @@ function planTableHTML(plans, isCA) {
   return `<div class="plan-table plan-table--${plans.length}" role="list">${cols}</div>`;
 }
 
+const vnd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+
+/* EasyCA business price lists: new / renewal / switch (pricing.json → easyca.business) */
+function businessTablesHTML(b, withNotes) {
+  const block = (t, i) => {
+    const cells = (items, cls) => items.map(x => `<td${cls ? ` class="${cls}"` : ''}>${x}</td>`).join('');
+    const row = (name, items, cls) => `<tr><th scope="row">${name}</th>${cells(items, cls)}</tr>`;
+    return `
+    <div class="biz-block">
+      <h4 id="biz-${i}">${t.title}</h4>
+      <p class="biz-desc">${t.desc}</p>
+      <table class="tier-table biz-table" aria-labelledby="biz-${i}">
+        <thead><tr><th scope="col">${t.head}</th>${t.price.map((_, y) => `<th scope="col">Gói ${y + 1} năm</th>`).join('')}</tr></thead>
+        <tbody>
+          ${row('Token', t.price.map(() => t.token))}
+          ${row('Thời hạn', t.price.map((_, y) => `${(y + 1) * 12} tháng`))}
+          ${row('Giá niêm yết', t.listPrice.map(p => `<s>${vnd(p)}</s>`), 'biz-list')}
+          ${row('Giá thanh toán', t.price.map(vnd), 'tier-total')}
+        </tbody>
+      </table>
+      ${withNotes ? `<ul class="biz-notes">${t.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
+      <a href="${ZALO_URL}" target="_blank" rel="noopener" class="plan-col-cta biz-cta">Đăng ký qua Zalo</a>
+    </div>`;
+  };
+  return `<h3 class="tier-subtitle biz-title">${b.title}</h3>
+    <p class="biz-desc">Đơn vị: đồng</p>${b.tables.map(block).join('')}`;
+}
+
 /* EasyInvoice price list by invoice quantity (pricing.json → easyinvoice.tierTable).
    Totals are computed here so they can never disagree with the two fees. */
 function tierTableHTML(t) {
-  const vnd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   const ask = `<a href="${ZALO_URL}" target="_blank" rel="noopener">Liên hệ</a>`;
   const row = (i, name, qty, fee, setup, total) => `
         <tr>

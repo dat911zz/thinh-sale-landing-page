@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="layout.css?v=2026122501" />
+  <link rel="stylesheet" href="layout.css?v=2026122502" />
 
   <!-- ── JSON-LD ────────────────────────────────────── -->
   <script type="application/ld+json">
@@ -379,7 +379,7 @@
 <!-- ══ SCROLL TO TOP ══════════════════════════════ -->
 <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 
-<script src="layout.js?v=2026122501"></script>
+<script src="layout.js?v=2026122502"></script>
 <script>
 
 /* ── LOGO ERROR HANDLERS ──────────────────────── */
@@ -472,7 +472,9 @@ function render(data) {
       <button type="button" class="year-tab${i === 0 ? ' active' : ''}"
            role="tab" aria-selected="${i === 0}"
            onclick="setYear(${yr}, this)">${yr} năm</button>`).join('');
-  document.getElementById('ca-grid').innerHTML = planTableHTML(easyca.plans, true);
+  document.getElementById('ca-grid').innerHTML =
+    planTableHTML(easyca.plans, true) + businessTablesHTML(easyca.business, false) +
+    '<p class="tier-note"><a href="easyca.html#ho-so">Xem hồ sơ cần chuẩn bị và quy trình đăng ký →</a></p>';
 
   /* EasyBooks */
   document.getElementById('books-eyebrow').textContent = easybooks.eyebrow;
@@ -519,6 +521,7 @@ function render(data) {
   const allServices = [
     ...easyinvoice.plans.map(p => `EasyInvoice – ${p.label}`),
     ...easyca.plans.map(p    => `EasyCA – ${p.label}`),
+    ...easyca.business.tables.map(t => `EasyCA doanh nghiệp – ${t.head}`),
     ...easybooks.plans.map(p => `EasyBooks – ${p.label}`),
     ...ecosystem.map(e       => e.name),
     'Gói tổng hợp nhiều sản phẩm',

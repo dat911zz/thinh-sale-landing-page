@@ -33,7 +33,8 @@ fetch('pricing.json?v=' + ASSET_VERSION)
     }
 
     /* All plans side by side (planTableHTML lives in layout.js) */
-    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + planTableHTML(pd.plans, isCA);
+    grid.innerHTML = (pd.tierTable ? tierTableHTML(pd.tierTable) : '') + planTableHTML(pd.plans, isCA) +
+      (pd.business ? businessTablesHTML(pd.business, true) : '');
 
     /* Setup fee */
     var setupEl = document.getElementById('pp-setup-fee');

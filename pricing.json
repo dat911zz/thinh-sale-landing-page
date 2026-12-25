@@ -90,7 +90,6 @@
         "unit": "+ phí khởi tạo",
         "note": "Giá theo bảng trên · Phù hợp hộ kinh doanh & DN nhỏ",
         "features": [
-          "Tặng 100 hóa đơn đầu",
           "Ứng dụng di động phát hành hóa đơn",
           "Cổng tra cứu hóa đơn miễn phí",
           "Hỗ trợ chuyển đổi hóa đơn theo quy định mới",
@@ -107,7 +106,6 @@
         "unit": "",
         "note": "Gói cao cấp · HSM sẵn sàng · DN vừa và lớn",
         "features": [
-          "Tặng <strong>300 hóa đơn</strong> mỗi năm",
           "Chữ ký số HSM miễn phí",
           "Ứng dụng di động phát hành hóa đơn",
           "Cổng tra cứu hóa đơn miễn phí",
@@ -126,6 +124,72 @@
     "title": "Bảng giá Chữ ký số",
     "desc": "Chữ ký số cá nhân & tổ chức – USB Token vật lý hoặc ký số từ xa qua điện toán đám mây.",
     "yearOptions": [1, 2, 3],
+    "business": {
+      "title": "Chữ ký số EasyCA cho doanh nghiệp",
+      "tables": [
+        {
+          "title": "1. Mua mới",
+          "desc": "Dành cho tổ chức, doanh nghiệp trên toàn quốc đăng ký EasyCA lần đầu.",
+          "head": "Cấp mới",
+          "token": "Miễn phí",
+          "listPrice": [
+            1848000,
+            2728000,
+            3080000
+          ],
+          "price": [
+            1400000,
+            1700000,
+            1800000
+          ],
+          "notes": [
+            "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+          ]
+        },
+        {
+          "title": "2. Gia hạn",
+          "desc": "Dành cho tổ chức, doanh nghiệp đang dùng EasyCA.",
+          "head": "Gia hạn",
+          "token": "Token cũ",
+          "listPrice": [
+            1298000,
+            2178000,
+            2860000
+          ],
+          "price": [
+            1150000,
+            1600000,
+            1700000
+          ],
+          "notes": [
+            "Gia hạn trực tiếp trên thiết bị token cũ",
+            "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+          ]
+        },
+        {
+          "title": "3. Chuyển đổi sang EasyCA",
+          "desc": "Dành cho tổ chức, doanh nghiệp đang dùng chữ ký số của nhà cung cấp khác.",
+          "head": "Chuyển đổi",
+          "token": "1 token",
+          "listPrice": [
+            1848000,
+            2728000,
+            3080000
+          ],
+          "price": [
+            1400000,
+            1700000,
+            1800000
+          ],
+          "notes": [
+            "Hỗ trợ miễn phí toàn bộ thủ tục đăng ký chữ ký số",
+            "Hỗ trợ trong suốt quá trình sử dụng qua hotline 0986 633 426 (T2 – T7, 8:00 – 17:30)"
+          ]
+        }
+      ]
+    },
     "gridClass": "pricing-grid-3",
     "plans": [
       {
@@ -183,7 +247,7 @@
     "desc": "Kế toán online không giới hạn người dùng. Gói Hộ kinh doanh và PRO không giới hạn chứng từ; gói Starter dưới 5.000 chứng từ/năm.",
     "setupFee": "1.000.000đ",
     "setupFeeLabel": "Phí khởi tạo & bản quyền",
-    "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất · Tặng 6 tháng EasyBooks + 300 hóa đơn",
+    "setupFeeSuffix": "/ đơn vị / 1 lần duy nhất",
     "gridClass": "pricing-grid-3",
     "plans": [
       {
