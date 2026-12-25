@@ -77,30 +77,19 @@ body.menu-open { overflow: hidden; }
 }
 .mobile-menu-logo-text { color: var(--navy); font-weight: 700; font-size: .95rem; }
 
-.mobile-nav-links {
-  list-style: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  width: 100%;
+.mobile-groups { width: 100%; margin-bottom: 8px; }
+.mobile-group, .mobile-group-link { border-bottom: 1px solid var(--border); }
+.mobile-group summary, .mobile-group-link {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 54px; padding: 0 8px; cursor: pointer; list-style: none;
+  color: var(--navy); font-size: 1.1rem; font-weight: 700; text-decoration: none;
 }
-.mobile-nav-links li { overflow: hidden; width: 100%; text-align: center; }
-.mobile-nav-links a {
-  display: block; font-size: clamp(1.1rem, 4vw, 1.35rem); font-weight: 700;
-  color: var(--navy); text-decoration: none;
-  padding: 8px 24px; border-radius: 10px; transition: all .2s;
-  text-align: center;
-}
-.mobile-nav-links a:hover { color: var(--gold); background: var(--off); }
+.mobile-group summary::-webkit-details-marker { display: none; }
+.mobile-group[open] { padding-bottom: 10px; }
+.mobile-group[open] summary { color: var(--mid); }
+.mobile-group[open] .nav-chevron { transform: rotate(180deg); }
+.mobile-group .mobile-product-link { min-height: 46px; padding-left: 16px; }
 
-.mobile-menu-section-label {
-  font-size: .8rem; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--muted);
-  margin: 8px 0 4px; align-self: flex-start;
-}
-.mobile-dd-group {
-  padding: 10px 4px 3px;
-  font-size: .8rem; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--muted);
-  align-self: flex-start; width: 100%;
-}
 .mobile-product-link {
   display: flex; align-items: center; gap: 12px;
   padding: 9px 8px;
@@ -871,6 +860,11 @@ section { padding: 88px 24px; }
   .biz-table th:first-child { padding-left: 8px; width: 24%; }
   .biz-table .tier-total { font-size: .86rem; }
 }
+@media (max-width: 350px) { /* very small phones */
+  .biz-table th, .biz-table td { font-size: .72rem; padding-left: 2px; padding-right: 2px; }
+  .biz-table th:first-child { padding-left: 4px; }
+  .biz-table .tier-total { font-size: .76rem; }
+}
 
 /* ══════════════════════════════════════════
    ECOSYSTEM (index.html)
@@ -1488,8 +1482,6 @@ footer { background: var(--navy); padding: 36px 24px; border-top: 1px solid rgba
   .footer-logo { flex-direction: column; gap: 6px; }
   .product-card { padding: 20px 16px; }
   .product-desc, .product-card--flagship .product-desc { max-width: none; }
-  .mobile-nav-links li { text-align: left; }
-  .mobile-nav-links a { text-align: left; padding-left: 8px; }
 }
 @media (max-width: 600px) {
   section, .pricing-section-wrap { padding-top: 56px; padding-bottom: 56px; }
