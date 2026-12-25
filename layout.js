@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026122508';
+const ASSET_VERSION = '2026122509';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -62,6 +62,18 @@ document.querySelectorAll('.footer-year').forEach(el => el.textContent = new Dat
    (stacked on mobile). Shared by index.html and product pages. */
 const ZALO_URL = 'https://zalo.me/0896636878';
 
+/* Plans with "modules": true (EasyBooks): limits as tags, first 5 modules shown, rest expandable */
+function moduleListHTML(plan) {
+  const list = items => `<ul class="plan-col-features">${items.map(f => `<li>${f}</li>`).join('')}</ul>`;
+  const rest = plan.features.slice(5);
+  return `<div class="plan-tags">${plan.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="plan-modules">
+          <p class="plan-modules-title">Bao gồm ${plan.features.length} phân hệ:</p>
+          ${list(plan.features.slice(0, 5))}
+          <details><summary><span class="more">Xem thêm ${rest.length} phân hệ</span><span class="less">Thu gọn</span></summary>${list(rest)}</details>
+        </div>`;
+}
+
 function planTableHTML(plans, isCA) {
   const cols = plans.map(plan => {
     const price = isCA ? plan.prices[0] : plan.price;
@@ -78,7 +90,7 @@ function planTableHTML(plans, isCA) {
           ${unit ? `<span class="pricing-price-unit${isCA ? ' ca-unit' : ''}">${unit}</span>` : ''}
         </div>
         <p class="plan-col-note">${plan.note}</p>
-        <ul class="plan-col-features">${plan.features.map(f => `<li>${f}</li>`).join('')}</ul>
+        ${plan.modules ? moduleListHTML(plan) : `<ul class="plan-col-features">${plan.features.map(f => `<li>${f}</li>`).join('')}</ul>`}
         <a href="${ZALO_URL}" target="_blank" rel="noopener" class="plan-col-cta">${cta}</a>
       </div>`;
   }).join('');
