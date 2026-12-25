@@ -3,7 +3,7 @@
 /* Cache-busting token. Bump it (here AND in the ?v= of every <link>/<script>
    tag in the HTML pages) on each deploy, so browsers never mix a fresh page
    with stale CSS/JS/pricing data. */
-const ASSET_VERSION = '2026122506';
+const ASSET_VERSION = '2026122507';
 const _hamburger  = document.getElementById('nav-hamburger');
 const _mobileMenu = document.getElementById('mobile-menu');
 const _mainNav    = document.getElementById('main-nav');
@@ -60,7 +60,7 @@ document.querySelectorAll('.footer-year').forEach(el => el.textContent = new Dat
 /* ── PRICING TABLE ────────────────────────────────
    All plans side by side so they can be compared at a glance
    (stacked on mobile). Shared by index.html and product pages. */
-const ZALO_URL = 'https://zalo.me/0986633426';
+const ZALO_URL = 'https://zalo.me/0896636878';
 
 function planTableHTML(plans, isCA) {
   const cols = plans.map(plan => {
